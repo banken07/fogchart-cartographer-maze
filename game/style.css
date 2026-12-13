@@ -46,31 +46,31 @@ main { display: flex; gap: 16px; align-items: flex-start; }
 .overlay-card p { font-size: 19px; margin: 6px 0; }
 .overlay-card .stars { font-size: 44px; color: #e8a812; letter-spacing: 8px; margin: 8px 0; }
 .overlay-card .stars .dim { color: #c9b98f; }
-aside { width: 360px; display: flex; flex-direction: column; gap: 14px; }
-.panel { border-radius: 14px; padding: 11px 16px; }
+aside { width: 360px; display: flex; flex-direction: column; gap: 11px; }
+.panel { border-radius: 14px; padding: 9px 16px; }
 .chart-panel { background: linear-gradient(180deg, #f7ead0, #ecd9ae); color: #3a2c14; border: 2px solid #b8862e; }
 .run-panel { background: #10162e; border: 1px solid #4a5578; }
 .panel-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
 .panel-head h3 { letter-spacing: 2px; font-size: 17px; }
 .chart-panel .panel-head span { font-weight: bold; }
 .run-panel .panel-head span { color: #9aa7c7; font-size: 14px; }
-#chart { display: block; width: 332px; height: 202px; }
+#chart { display: block; width: 332px; height: 188px; }
 .chart-note { font-style: italic; color: #6d5836; margin-top: 6px; }
 .oil-row { display: flex; align-items: center; gap: 12px; margin: 4px 0 12px; }
 .oil-bar { flex: 1; height: 14px; background: #2a3358; border-radius: 999px; overflow: hidden; }
 #oil-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #e8762d, #f6c453); border-radius: 999px; transition: width .2s; }
 .stats { list-style: none; font-size: 16px; }
-.stats li { margin: 7px 0; display: flex; gap: 10px; align-items: center; }
+.stats li { margin: 5px 0; display: flex; gap: 10px; align-items: center; white-space: nowrap; }
 .icon { width: 22px; text-align: center; font-size: 18px; }
 .key-icon { color: #f6c453; } .gem-icon { color: #f28bb4; } .heart-icon { color: #ff6b7a; }
 .breakdown { color: #cdbfa3; font-size: 14px; margin-top: 10px; line-height: 1.45; }
 .breakdown b { color: #4fe3c1; }
 .message {
   background: #1a2242; border: 1px solid #39466e; border-radius: 10px;
-  padding: 9px 12px; font-style: italic; margin: 12px 0; min-height: 38px;
+  padding: 8px 12px; font-style: italic; margin: 9px 0; min-height: 36px;
 }
 .controls { color: #9aa7c7; font-size: 14px; line-height: 1.55; }
-.buttons { display: flex; gap: 10px; margin-top: 14px; }
+.buttons { display: flex; gap: 10px; margin-top: 10px; }
 button {
   flex: 1; font-family: inherit; font-size: 16px; font-weight: bold; cursor: pointer;
   background: #1a2242; color: #f3e9d2; border: 1px solid #6b7aa8; border-radius: 10px; padding: 10px 0;

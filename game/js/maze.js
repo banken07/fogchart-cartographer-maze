@@ -12,12 +12,14 @@ export function makeRng(seed) {
   };
 }
 
+// Dense grids: many small cells so the explored parchment reads as a
+// real maze (walls everywhere) even in a thumbnail, not empty rooms.
 export const LEVELS = [
-  { name: 'First Ink', w: 13, h: 9, gates: 1, wardens: 0, artifacts: 6, seed: 1005 },
-  { name: 'The Sealed Stacks', w: 15, h: 10, gates: 1, wardens: 1, artifacts: 8, seed: 1019 },
-  { name: 'Atlas of Embers', w: 17, h: 11, gates: 2, wardens: 2, artifacts: 10, seed: 1093 },
-  { name: 'Warden\'s Margin', w: 19, h: 12, gates: 2, wardens: 3, artifacts: 12, seed: 1016 },
-  { name: 'The Unmapped Deep', w: 21, h: 13, gates: 3, wardens: 4, artifacts: 14, seed: 1003 },
+  { name: 'First Ink', w: 17, h: 12, gates: 1, wardens: 0, artifacts: 8, seed: 1005 },
+  { name: 'The Sealed Stacks', w: 19, h: 13, gates: 1, wardens: 1, artifacts: 10, seed: 1019 },
+  { name: 'Atlas of Embers', w: 21, h: 14, gates: 2, wardens: 2, artifacts: 12, seed: 1093 },
+  { name: 'Warden\'s Margin', w: 23, h: 15, gates: 2, wardens: 3, artifacts: 14, seed: 1016 },
+  { name: 'The Unmapped Deep', w: 25, h: 16, gates: 3, wardens: 4, artifacts: 16, seed: 1003 },
 ];
 
 const DIRS = [

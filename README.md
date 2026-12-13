@@ -34,11 +34,11 @@ node serve.ts        # http://localhost:8080
 
 | Atlas | Maze | Gates | Wardens | Optimal | Par |
 |---|---|---|---|---|---|
-| I · First Ink | 13×9 | 1 | 0 | 62 moves | 81 moves · 1:05 |
-| II · The Sealed Stacks | 15×10 | 1 | 1 | 83 moves | 108 moves · 1:27 |
-| III · Atlas of Embers | 17×11 | 2 | 2 | 108 moves | 141 moves · 1:53 |
-| IV · Warden's Margin | 19×12 | 2 | 3 | 131 moves | 171 moves · 2:17 |
-| V · The Unmapped Deep | 21×13 | 3 | 4 | 166 moves | 216 moves · 2:53 |
+| I · First Ink | 17×12 | 1 | 0 | 107 moves | 140 moves · 1:52 |
+| II · The Sealed Stacks | 19×13 | 1 | 1 | 132 moves | 172 moves · 2:18 |
+| III · Atlas of Embers | 21×14 | 2 | 2 | 167 moves | 218 moves · 2:55 |
+| IV · Warden's Margin | 23×15 | 2 | 3 | 238 moves | 310 moves · 4:08 |
+| V · The Unmapped Deep | 25×16 | 3 | 4 | 239 moves | 311 moves · 4:09 |
 
 Par is calibrated from a state-space solver (position + keys + gates):
 par moves = optimal × 1.3 for fog-exploration decisions, par time =
@@ -55,4 +55,4 @@ Gates are sealed across the unique route of a perfect maze, and each key
 is placed in the region reachable before its gate opens. Audited over
 200 seeds per tier with the shipped solver: **exit reachable without
 keys 0% on every tier, solvable with keys 100% on every tier**
-(average optimal 64.5 / 78.4 / 105.2 / 127.5 / 162.4 moves).
+(average optimal 99.8 / 113.9 / 154.9 / 177.7 / 232.9 moves).

@@ -11,8 +11,8 @@ const bctx = board.getContext('2d');
 const cctx = chart.getContext('2d');
 
 const SCORE = { key: 150, gate: 200, relic: 100, flask: 40, checkpoint: 50, clear: 500 };
-const VISION_RADIUS = 3.4;
-const OIL_PER_STEP = 0.28;
+const VISION_RADIUS = 4.3; // in cells; denser grid, same lantern pool
+const OIL_PER_STEP = 0.20;
 
 let levelIndex = 0;
 let state = null;
@@ -206,7 +206,7 @@ function tryStep(s, dx, dy) {
 
 function wardenSeesPlayer(s, warden) {
   const d = Math.hypot(warden.x - s.player.x, warden.y - s.player.y);
-  return d <= 3.2 && hasLineOfSight(s.level, warden.x, warden.y, s.player.x, s.player.y);
+  return d <= 4.0 && hasLineOfSight(s.level, warden.x, warden.y, s.player.x, s.player.y);
 }
 
 function checkWardenCatch(s) {
@@ -317,12 +317,15 @@ function render() {
   drawChart(cctx, s);
   $('level-name').textContent = `Atlas ${['I', 'II', 'III', 'IV', 'V'][levelIndex]} · ${level.spec.name}`;
   const gatesLeft = level.gates.length - s.openGates.size;
+  const gateProgress = level.gates.length > 1
+    ? `gate ${s.openGates.size}/${level.gates.length} open · `
+    : s.openGates.size ? 'the gate is open · ' : '';
   $('objective-text').textContent = s.status === 'cleared'
     ? 'The Dawn Gate is open · this atlas is charted'
     : s.status === 'over'
       ? 'Lost in the fog · press R to chart it again'
       : gatesLeft > 0
-    ? `Chart the fog · ${s.heldKeys.size ? 'unseal the gate with your ink key' : 'find the ink key'} · ${gatesLeft} sealed ${gatesLeft === 1 ? 'gate' : 'gates'} to the Dawn Gate`
+    ? `Chart the fog · ${gateProgress}${s.heldKeys.size ? 'unseal the next gate with your ink key' : 'find the next ink key'} · ${gatesLeft} sealed ${gatesLeft === 1 ? 'gate' : 'gates'} to the Dawn Gate`
     : 'Every gate is open · reach the Dawn Gate';
   $('hud-time').textContent = fmtTime(s.seconds);
   $('hud-moves').textContent = s.moves;
@@ -332,7 +335,8 @@ function render() {
   $('par-text').textContent = `par ${level.parMoves} moves · ${fmtTime(level.parSeconds)}`;
   $('oil-fill').style.width = `${Math.max(0, Math.min(100, s.oil))}%`;
   const hiddenKeys = level.keys.filter((k) => !s.collectedKeys.has(k.id)).length;
-  $('stat-keys').textContent = `Ink keys ${s.heldKeys.size} held · ${hiddenKeys} still hidden`;
+  $('stat-keys').textContent =
+    `Keys ${s.heldKeys.size} held · ${hiddenKeys} hidden · Gates ${s.openGates.size}/${level.gates.length} open`;
   $('stat-artifacts').textContent = `Relics ${s.artifactsTaken.size} / ${level.artifacts.length} (+100 each)`;
   $('stat-hearts').textContent = `Hearts ${s.hearts} / 3`;
   $('score-breakdown').innerHTML = breakdownText(s);
@@ -376,7 +380,7 @@ function startTimers() {
   timer = setInterval(() => {
     if (state.status !== 'playing') return;
     state.seconds += 0.25;
-    state.oil -= 0.02; // the lantern burns even standing still
+    state.oil -= 0.01; // the lantern burns even standing still
     if (state.hintPath && performance.now() > state.hintUntil) state.hintPath = null;
     checkEnd(state);
     render();
@@ -410,7 +414,7 @@ function stageShot(shot) {
   const stageInvulnerable = () => { state.invulnerableUntil = Infinity; };
   if (shot === 1) {
     loadLevelSilent(2); stageInvulnerable();
-    walkOptimal(state, Math.floor(state.level.optimalPath.length * 0.46));
+    walkOptimal(state, Math.floor(state.level.optimalPath.length * 0.38));
     const target = objectiveTarget(state);
     const blocked = new Set(state.level.gates.filter((g) => !state.openGates.has(g.id) && !state.heldKeys.has(g.id)).map((g) => g.edge));
     const { prev } = bfsDistances(state.level, state.player.x, state.player.y, blocked);
@@ -418,13 +422,22 @@ function stageShot(shot) {
     setMessage(state, `A thread of red ink runs toward ${target.label}.`);
   } else if (shot === 2) {
     loadLevelSilent(1); stageInvulnerable();
-    // Walk until the key is held and the sealed gate is the next crossing.
+    // Walk until the key is held and the sealed gate is the next crossing:
+    // stop one step before the gate so key, gate and label share the frame.
     const path = state.level.optimalPath;
     for (let i = 1; i < path.length; i++) {
-      const ahead = path[Math.min(i + 2, path.length - 1)];
-      const edge = edgeKey(path[i + 1].x, path[i + 1].y, ahead.x, ahead.y);
-      if (state.level.gates.some((g) => g.edge === edge) && state.heldKeys.size > 0) break;
-      tryStep(state, path[i].x - state.player.x, path[i].y - state.player.y);
+      const edge = edgeKey(state.player.x, state.player.y, path[i].x, path[i].y);
+      const gateAhead = state.level.gates.some(
+        (g) => g.edge === edge && !state.openGates.has(g.id));
+      if (gateAhead && state.heldKeys.size > 0) break;
+      if (!tryStep(state, path[i].x - state.player.x, path[i].y - state.player.y)) break;
+      // Also stop as soon as the key is in hand with the gate in sight,
+      // even if a corridor cell still sits between player and gate.
+      const next = path[i + 1];
+      if (next && state.heldKeys.size > 0) {
+        const nextEdge = edgeKey(path[i].x, path[i].y, next.x, next.y);
+        if (state.level.gates.some((g) => g.edge === nextEdge)) break;
+      }
     }
     state.seconds = Math.round(state.moves * 0.92);
     setMessage(state, 'Ink key in hand — the sealed gate is just ahead, and there is no way around it.');
@@ -434,7 +447,10 @@ function stageShot(shot) {
     // Put a warden two cells away in plain sight, mid-chase.
     const near = state.level.cells
       .filter((c) => Math.abs(c.x - state.player.x) + Math.abs(c.y - state.player.y) === 2)
-      .filter((c) => state.visible.has(keyOf(c.x, c.y)));
+      .filter((c) => state.visible.has(keyOf(c.x, c.y)))
+      // Prefer a cell beside/below the player so the warden is not
+      // half-hidden behind the wall above the cartographer.
+      .sort((a, b) => (b.y - a.y) || (Math.abs(b.x - state.player.x) - Math.abs(a.x - state.player.x)));
     if (near.length && state.wardens.length) {
       state.wardens[0].x = near[0].x;
       state.wardens[0].y = near[0].y;
