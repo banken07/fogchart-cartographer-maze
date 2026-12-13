@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FOGCHART — The Cartographer's Maze</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>FOGCHART</h1>
+    <p>The Cartographer's Maze</p>
+  </div>
+  <div class="objective">
+    <h2 id="level-name">Atlas I · First Ink</h2>
+    <p id="objective-text">Chart the fog · find the ink key · unseal the gate · reach the Dawn Gate</p>
+  </div>
+  <div class="hud">
+    <div class="hud-box"><span>TIME</span><strong id="hud-time">0:00</strong></div>
+    <div class="hud-box"><span>MOVES</span><strong id="hud-moves">0</strong></div>
+    <div class="hud-box"><span>SCORE</span><strong id="hud-score" class="score">0</strong></div>
+  </div>
+</header>
+<main>
+  <section class="board-wrap">
+    <canvas id="board" width="852" height="638"></canvas>
+    <div id="danger-banner" class="danger hidden">⚠ INK WARDEN HAS YOUR SCENT — RUN!</div>
+    <div id="overlay" class="overlay hidden"></div>
+  </section>
+  <aside>
+    <section class="panel chart-panel">
+      <div class="panel-head"><h3>THE CHART</h3><span id="chart-pct">0% charted</span></div>
+      <canvas id="chart" width="332" height="202"></canvas>
+      <p class="chart-note">Ink fills the parchment where your lantern has been.</p>
+    </section>
+    <section class="panel run-panel">
+      <div class="panel-head"><h3>THE EXPEDITION</h3><span id="par-text">par 81 moves · 1:05</span></div>
+      <div class="oil-row"><span>Lantern oil</span><div class="oil-bar"><div id="oil-fill"></div></div></div>
+      <ul class="stats">
+        <li><span class="icon key-icon">⚷</span><span id="stat-keys">Ink keys 0 held · 1 still hidden</span></li>
+        <li><span class="icon gem-icon">◆</span><span id="stat-artifacts">Relics 0 / 6 (+100 each)</span></li>
+        <li><span class="icon heart-icon">♥</span><span id="stat-hearts">Hearts 3 / 3</span></li>
+      </ul>
+      <p id="score-breakdown" class="breakdown">Score 0</p>
+      <p id="message" class="message">Step into the fog. The chart remembers.</p>
+      <p class="controls">WASD / arrows step · click a neighbouring cell<br>
+      H hint (−8 oil) · R restart · Space pause · M mute · N next atlas</p>
+      <div class="buttons">
+        <button id="btn-hint" type="button">Hint</button>
+        <button id="btn-restart" type="button">Restart</button>
+        <button id="btn-next" type="button">Next atlas</button>
+      </div>
+    </section>
+  </aside>
+</main>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>

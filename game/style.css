@@ -1,0 +1,78 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background: radial-gradient(1200px 700px at 30% 0%, #2a3358 0%, #141a33 55%, #0b0f22 100%);
+  color: #f3e9d2;
+  min-height: 100vh;
+  padding: 12px 14px;
+}
+header { display: flex; align-items: flex-start; gap: 28px; margin-bottom: 12px; }
+.brand h1 { font-size: 40px; letter-spacing: 3px; color: #f6c453; text-shadow: 0 2px 0 #7a4d12; line-height: 1; }
+.brand p { font-style: italic; color: #cdbfa3; margin-top: 3px; }
+.objective { flex: 1; padding-top: 4px; }
+.objective h2 { font-size: 23px; color: #fdf6e0; }
+.objective p { color: #cdbfa3; margin-top: 3px; font-size: 15px; }
+.hud { display: flex; gap: 10px; }
+.hud-box {
+  background: #10162e; border: 1px solid #4a5578; border-radius: 10px;
+  padding: 6px 16px 8px; min-width: 104px;
+}
+.hud-box span { display: block; font-size: 11px; letter-spacing: 2px; color: #9aa7c7; }
+.hud-box strong { font-size: 30px; color: #f6c453; line-height: 1.05; }
+.hud-box strong.score { color: #4fe3c1; }
+main { display: flex; gap: 16px; align-items: flex-start; }
+.board-wrap {
+  position: relative; border: 2px solid #6b5a33; border-radius: 14px;
+  background: #0d1230; box-shadow: 0 10px 34px rgba(0,0,0,.55); overflow: hidden;
+}
+#board { display: block; }
+.danger {
+  position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+  background: #8f1d2c; color: #ffe9e9; font-weight: bold; letter-spacing: 1px;
+  padding: 8px 18px; border-radius: 999px; border: 2px solid #ffb3b3;
+  box-shadow: 0 0 24px rgba(255,60,80,.65); font-size: 16px; white-space: nowrap;
+}
+.hidden { display: none !important; }
+.overlay {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(8, 10, 26, .45);
+}
+.overlay-card {
+  background: linear-gradient(180deg, #fdf3d8, #f0deb4); color: #2b2110;
+  border: 3px solid #b8862e; border-radius: 16px; padding: 34px 54px; text-align: center;
+  box-shadow: 0 18px 50px rgba(0,0,0,.6); max-width: 560px;
+}
+.overlay-card h2 { font-size: 40px; letter-spacing: 2px; color: #7a4d12; margin-bottom: 12px; }
+.overlay-card p { font-size: 19px; margin: 6px 0; }
+.overlay-card .stars { font-size: 44px; color: #e8a812; letter-spacing: 8px; margin: 8px 0; }
+.overlay-card .stars .dim { color: #c9b98f; }
+aside { width: 360px; display: flex; flex-direction: column; gap: 14px; }
+.panel { border-radius: 14px; padding: 11px 16px; }
+.chart-panel { background: linear-gradient(180deg, #f7ead0, #ecd9ae); color: #3a2c14; border: 2px solid #b8862e; }
+.run-panel { background: #10162e; border: 1px solid #4a5578; }
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.panel-head h3 { letter-spacing: 2px; font-size: 17px; }
+.chart-panel .panel-head span { font-weight: bold; }
+.run-panel .panel-head span { color: #9aa7c7; font-size: 14px; }
+#chart { display: block; width: 332px; height: 202px; }
+.chart-note { font-style: italic; color: #6d5836; margin-top: 6px; }
+.oil-row { display: flex; align-items: center; gap: 12px; margin: 4px 0 12px; }
+.oil-bar { flex: 1; height: 14px; background: #2a3358; border-radius: 999px; overflow: hidden; }
+#oil-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #e8762d, #f6c453); border-radius: 999px; transition: width .2s; }
+.stats { list-style: none; font-size: 16px; }
+.stats li { margin: 7px 0; display: flex; gap: 10px; align-items: center; }
+.icon { width: 22px; text-align: center; font-size: 18px; }
+.key-icon { color: #f6c453; } .gem-icon { color: #f28bb4; } .heart-icon { color: #ff6b7a; }
+.breakdown { color: #cdbfa3; font-size: 14px; margin-top: 10px; line-height: 1.45; }
+.breakdown b { color: #4fe3c1; }
+.message {
+  background: #1a2242; border: 1px solid #39466e; border-radius: 10px;
+  padding: 9px 12px; font-style: italic; margin: 12px 0; min-height: 38px;
+}
+.controls { color: #9aa7c7; font-size: 14px; line-height: 1.55; }
+.buttons { display: flex; gap: 10px; margin-top: 14px; }
+button {
+  flex: 1; font-family: inherit; font-size: 16px; font-weight: bold; cursor: pointer;
+  background: #1a2242; color: #f3e9d2; border: 1px solid #6b7aa8; border-radius: 10px; padding: 10px 0;
+}
+button:hover { background: #27335e; border-color: #f6c453; }
